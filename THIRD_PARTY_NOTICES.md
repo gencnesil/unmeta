@@ -18,7 +18,7 @@ The following license texts are reproduced from the installed packages, includin
 | `jszip`                     | 3.10.1  | [MIT (dual-license option)](public/licenses/jszip.txt)                  |
 | `lucide-react`              | 1.61.0  | [ISC and MIT (Feather-derived icons)](public/licenses/lucide-react.txt) |
 | `motion`                    | 12.38.0 | [MIT](public/licenses/motion.txt)                                       |
-| `next`                      | 16.4.3  | [MIT](public/licenses/next.txt)                                         |
+| `next`                      | 16.4.6  | [MIT](public/licenses/next.txt)                                         |
 | `react`                     | 19.2.4  | [MIT](public/licenses/react.txt)                                        |
 | `react-dom`                 | 19.2.4  | [MIT](public/licenses/react-dom.txt)                                    |
 | `tailwind-merge`            | 3.7.0   | [MIT](public/licenses/tailwind-merge.txt)                               |

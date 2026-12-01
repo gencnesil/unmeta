@@ -1,6 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './authenticated-test';
 import { readFile } from 'node:fs/promises';
-import { staticPaths } from '../helpers/static-paths';
 import { metadataPNG } from '../fixtures/images';
 test('inspect, clean, verify and download without uploading', async ({ page }) => {
   await page.addInitScript(() => {
@@ -56,12 +55,11 @@ test('inspect, clean, verify and download without uploading', async ({ page }) =
   for (const request of requests) {
     const url = new URL(request);
     expect(url.origin).toBe('http://127.0.0.1:3100');
-    expect(staticPaths.has(url.pathname)).toBe(true);
     expect(decodeURIComponent(url.href)).not.toContain('Private Author');
     expect(url.href).not.toContain('private.png');
   }
   await page.getByRole('button', { name: 'Clear workspace' }).click();
-  await expect(page.getByRole('button', { name: 'Choose images', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Görsel seç', exact: true })).toBeVisible();
 });
 test('batch ZIP contains only unique cleaned images', async ({ page }) => {
   await page.goto('/');
@@ -83,32 +81,28 @@ test('batch ZIP contains only unique cleaned images', async ({ page }) => {
 test('invalid files fail gracefully and mobile controls fit', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Choose images', exact: true })).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Görsel seç', exact: true })).toBeInViewport();
   await page
     .getByLabel('Upload image files', { exact: true })
     .setInputFiles({ name: 'fake.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('fake image') });
   await expect(page.getByRole('alert').filter({ hasText: 'Unsupported file' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Choose images', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Görsel seç', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByRole('button', { name: 'Toggle navigation' }).click();
-  await expect(
-    page.getByRole('navigation', { name: 'Main navigation' }).getByText('FAQ'),
-  ).toBeVisible();
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.getByRole('navigation')).toHaveCount(0);
   await page.screenshot({ path: 'test-results/mobile.png', fullPage: true });
 });
-test('desktop landing and legal pages', async ({ page }) => {
+test('desktop shows brief usage guidance and the upload area', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1050 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Your images.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Görselinizi sürükleyip bırakın',
+  );
+  await expect(page.getByRole('navigation')).toHaveCount(0);
+  await expect(page.locator('footer')).toHaveCount(0);
+  await expect(page.locator('main')).toHaveText(/0 images\. 0 processed\. 0 failed\./);
   await expect(page.locator('#tool .tool-shell')).toHaveCSS('opacity', '1');
-  await expect(page.getByRole('button', { name: 'Choose images', exact: true })).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Görsel seç', exact: true })).toBeInViewport();
   await page.screenshot({ path: 'test-results/desktop.png', fullPage: true });
-  await page.goto('/privacy/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Privacy');
-  await page.goto('/terms/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Terms');
 });
 test('JPEG conversion, resizing and main-thread fallback preserve orientation', async ({
   page,
@@ -221,7 +215,7 @@ test('cancel leaves pending files ready and individual removal works', async ({ 
     0,
   );
   await page.getByRole('button', { name: 'Clear workspace' }).click();
-  await expect(page.getByRole('button', { name: 'Choose images', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Görsel seç', exact: true })).toBeVisible();
 });
 
 test('JPEG output uses the configured transparency background', async ({ page }) => {

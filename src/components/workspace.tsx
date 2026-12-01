@@ -2,7 +2,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { useState, useRef, useEffect, useCallback } from 'react';
 import {
-  LockKeyhole,
   Check,
   LoaderCircle,
   X,
@@ -71,14 +70,6 @@ export function Workspace() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <div className="tool-top">
-        <span>
-          <span className="status-dot" /> YOUR PRIVATE WORKSPACE
-        </span>
-        <span className="local-label">
-          <LockKeyhole size={12} /> Local only
-        </span>
-      </div>
       <input
         ref={input}
         type="file"
@@ -99,13 +90,8 @@ export function Workspace() {
         <div className="workspace-content">
           <div className="workspace-toolbar">
             <div>
-              <h2>
-                Your images<span>{ws.items.length}</span>
-              </h2>
-              <p>
-                {completed.length
-                  ? `${completed.length} processed · Ready to download`
-                  : 'Ready for a little less metadata.'}
+              <p role="status">
+                {completed.length > 0 && `${completed.length} processed · Ready to download`}
               </p>
             </div>
             <div>
@@ -219,9 +205,6 @@ export function Workspace() {
             </div>
           )}
           <div className="workspace-bottom">
-            <span>
-              <LockKeyhole size={13} /> Processed on your device
-            </span>
             <div>
               {ws.busy ? (
                 <Button variant="secondary" size="sm" onClick={ws.cancel}>
@@ -267,12 +250,6 @@ export function Workspace() {
           </button>
         </div>
       )}
-      <div className="tool-footnote">
-        <span>
-          <Check size={12} /> No sign-up. No uploads. Always free.
-        </span>
-        <span>Made to leave less behind.</span>
-      </div>
       <div className="sr-only" aria-live="polite">
         {ws.adding
           ? 'Inspecting images.'

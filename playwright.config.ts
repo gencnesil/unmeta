@@ -8,9 +8,14 @@ export default defineConfig({
     channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
   },
   webServer: {
-    command: 'node scripts/serve-export.mjs',
+    command: 'node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100',
     url: 'http://127.0.0.1:3100',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
+    env: {
+      AUTH_USERNAME: 'login',
+      AUTH_PASSWORD: 'playwright-test-password',
+      AUTH_SECRET: 'playwright-tests-only-not-a-production-session-secret',
+    },
   },
 });
